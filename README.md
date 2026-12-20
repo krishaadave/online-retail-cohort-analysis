@@ -195,3 +195,5 @@ python3 analysis/02_cohort_analysis.py  # about 44 seconds in this audit run, wr
 
 Tested on Python 3.10 with pandas 2.3, numpy 2.2, matplotlib 3.10 and openpyxl 3.1.
 The SQL runs on SQLite through Python's standard library, so no database server is needed.
+
+Related: [online-retail-holdout-kpi-monitoring](https://github.com/krishaadave/online-retail-holdout-kpi-monitoring) runs a randomised holdout test and weekly KPI monitoring on the same dataset.

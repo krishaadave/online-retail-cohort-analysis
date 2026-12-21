@@ -67,7 +67,7 @@ anything.
 | Bought again within 12 months, weighted | 70.0% |
 | Active in month 12 itself, weighted | 18.4% |
 | 12-month revenue per customer, mean / median | GBP 1,916 / GBP 646 |
-| Share of 12-month revenue from the top 5% of customers | 49.4% |
+| Share of 12-month revenue from the top 5% of the 4,293 customers with revenue in the trailing 12 months | 49.4% |
 | 12-month revenue from customers quiet for 91+ days | GBP 972,659 (11.8%) |
 
 ## Three findings
@@ -84,9 +84,10 @@ after signup is month 12 itself, 25.2% in November 2011, which is the same custo
 on the annual cycle. Any win-back campaign timed on a fixed 30/60/90 schedule will hit them at
 the wrong moment.
 
-**3. Revenue is concentrated and quietly leaking: the top 5% of customers (215 accounts) carry
-49.4% of 12-month revenue, and GBP 972,659, or 11.8% of the last 12 months' revenue, came from
-1,436 customers who have now gone 91+ days without buying.**
+**3. Revenue is concentrated and quietly leaking: the top 5% of the 4,293 customers who bought
+in the trailing 12 months (215 accounts) carry 49.4% of that revenue, and GBP 972,659, or 11.8%
+of the last 12 months' revenue, came from 1,436 customers who have now gone 91+ days without
+buying.**
 A single wholesale account accounted for GBP 267,410 in trailing-year revenue.
 
 ### What a product team should do about them
@@ -100,12 +101,14 @@ A single wholesale account accounted for GBP 267,410 in trailing-year revenue.
    drip sequence spread evenly across the year fights the seasonality instead of using it.
 3. **Protect the top of the book and work the quiet list.** A named-account programme covering
    roughly 215 accounts protects half the revenue. A reactivation list of the 1,436 customers
-   who have been quiet 91+ days is worth GBP 0.97m of last year's revenue and costs nothing
-   like acquiring replacements.
+   who have been quiet 91+ days is worth GBP 0.97m of last year's revenue. Whether working
+   that list is cheaper than acquiring replacements is not something this data can answer:
+   it holds no acquisition or marketing cost, so the case for the list rests on the revenue
+   attached to those customers, not on a cost comparison.
 
 ## What I would do
 
-Report 12-month repeat rate and reactivation rate next to monthly active customers, and stop using 30-day churn as the headline for a seasonal catalogue. The cost is that a 12-month number moves slowly and looks worse than a monthly one in any given month, and a reactivation calendar built around two moments a year means deliberately leaving most of the 1,436-name quiet list alone between them. With another month I would run that list as a holdout against a fixed drip, so the timing claim is tested rather than argued.
+With another month I would run the 1,436-name quiet list as a holdout against a fixed drip, so the timing claim is tested rather than argued. The cost is that a 12-month number moves slowly and looks worse than a monthly one in any given month, and a reactivation calendar built around two moments a year means deliberately leaving most of that list alone between them.
 
 ## Charts
 
@@ -174,6 +177,7 @@ Read [LIMITS.md](LIMITS.md) alongside the limits above: it sets out what is not 
 ```
 .
 ├── README.md
+├── LIMITS.md                    # what is recorded here, what is not, what the figures can and cannot show
 ├── requirements.txt
 ├── analysis/
 │   ├── 01_prepare_data.py       # xlsx to one clean transaction table, with row counts per rule
@@ -195,8 +199,8 @@ pip install -r requirements.txt
 # 1. download online_retail_II.xlsx from the link in data/README.md
 #    and put it at data/online_retail_II.xlsx
 
-python3 analysis/01_prepare_data.py     # about 83 seconds in this audit run, reads the 43.5 MB workbook
-python3 analysis/02_cohort_analysis.py  # about 44 seconds in this audit run, writes tables/ and charts/
+python3 analysis/01_prepare_data.py     # reads the 43.5 MB workbook
+python3 analysis/02_cohort_analysis.py  # writes tables/ and charts/
 ```
 
 Tested on Python 3.10 with pandas 2.3, numpy 2.2, matplotlib 3.10 and openpyxl 3.1.

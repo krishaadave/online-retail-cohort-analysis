@@ -48,8 +48,8 @@ The cohort logic is SQL in `analysis/cohort_queries.sql` and runs on SQLite. Def
 - **90-day churn**: of the customers who bought in month M, the share who bought nothing in
   M+1, M+2 or M+3. The last three months are censored and flagged in the output table.
 - **12-month value per customer**: revenue in months 0 to 11 after signup, averaged by cohort.
-- **Revenue at risk**: trailing 12-month revenue split by days since each customer's last
-  purchase, as of 30 November 2011.
+- **Revenue at risk**: trailing 12-month revenue, the 12 months from 1 December 2010 to
+  30 November 2011, split by days since each customer's last purchase, as of 30 November 2011.
 
 `analysis/02_cohort_analysis.py` runs the queries, writes every result to `tables/` and draws
 the charts in `charts/`. Charts are committed as PNG files, so the repo reads without running
@@ -67,7 +67,7 @@ anything.
 | Bought again within 12 months, weighted | 70.0% |
 | Active in month 12 itself, weighted | 18.4% |
 | 12-month revenue per customer, mean / median | GBP 1,916 / GBP 646 |
-| Share of 12-month revenue from the top 5% of the 4,293 customers with revenue in the trailing 12 months | 49.4% |
+| Share of 12-month revenue from the top 5% of the 4,293 customers with revenue in the 12 months to 30 November 2011 | 49.4% |
 | 12-month revenue from customers quiet for 91+ days | GBP 972,659 (11.8%) |
 
 ## Three findings
@@ -162,8 +162,9 @@ Read these before quoting any number above.
 - **Cohort assignment is the first purchase in the window.** Any customer who first bought before
   December 2009 is dated to December 2009. That affects one cohort only, but it is why that
   cohort is treated separately.
-- **Concentration makes some averages fragile.** A single wholesale account is 3.3% of trailing
-  12-month revenue. Mean values per cohort move with a handful of wholesale accounts, which is
+- **Concentration makes some averages fragile.** A single wholesale account, GBP 267,410, is
+  3.3% of the GBP 8,224,999.56 of trailing 12-month revenue, the 12 months from 1 December 2010
+  to 30 November 2011. Mean values per cohort move with a handful of wholesale accounts, which is
   why medians are shown next to them.
 - **Duplicate removal is by exact row match.** A genuinely repeated identical line on the same
   invoice at the same timestamp would also be dropped. That is rare but not zero.

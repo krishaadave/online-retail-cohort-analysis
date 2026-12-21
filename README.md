@@ -103,6 +103,10 @@ A single wholesale account accounted for GBP 267,410 in trailing-year revenue.
    who have been quiet 91+ days is worth GBP 0.97m of last year's revenue and costs nothing
    like acquiring replacements.
 
+## What I would do
+
+Report 12-month repeat rate and reactivation rate next to monthly active customers, and stop using 30-day churn as the headline for a seasonal catalogue. The cost is that a 12-month number moves slowly and looks worse than a monthly one in any given month, and a reactivation calendar built around two moments a year means deliberately leaving most of the 1,436-name quiet list alone between them. With another month I would run that list as a holdout against a fixed drip, so the timing claim is tested rather than argued.
+
 ## Charts
 
 **Revenue and active customers by month.** Two clear seasonal peaks, November 2010 and November
@@ -162,6 +166,8 @@ Read these before quoting any number above.
   invoice at the same timestamp would also be dropped. That is rare but not zero.
 - **Nothing here reflects a live business.** The data ends on 9 December 2011. Every finding is
   about that retailer in that period.
+
+Read [LIMITS.md](LIMITS.md) alongside the limits above: it sets out what is not recorded, which figures this repo can and cannot reproduce, and what a reader should not conclude.
 
 ## Repo structure
 
